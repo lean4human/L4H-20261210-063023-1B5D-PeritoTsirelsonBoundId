@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063023-1B5D-PeritoTsirelsonBoundId",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the Bell operator in Eq. (11), write\n\n$$\nS_d=\\sum_{x=0}^1\\sum_{y=0}^{d-1}\\omega^{xy} A_x\\otimes B_y,\\qquad I_d=\\tfrac12(S_d+S_d^\\dagger).\n$$\n\nProve that for every integer $d\\ge 2$ and every finite-dimensional projective strategy,\n\n$$\n\\operatorname{tr}(\\rho I_d)=\\operatorname{Re}\\operatorname{tr}(\\rho S_d)\n\\le \\frac{2}{\\sin(\\pi/(2d))}.\n$$\n\nShow that the specified clock and shift strategy, with Bob's operators from Eq. (15) and the maximally entangled state, satisfies the measurement and density state conditions and attains equality for every $d$.",
+          "title": "Perito et al.’s Tsirelson bound conjecture for the d-outcome Bell functional",
+          "value": "The conjecture determines the largest quantum value of $I_d$ for every outcome count and identifies an explicit strategy on two $d$-dimensional systems that attains it."
+        },
+        "zh": {
+          "statement": "把式 (11) 的 Bell 算符写成\n\n$$\nS_d=\\sum_{x=0}^1\\sum_{y=0}^{d-1}\\omega^{xy} A_x\\otimes B_y,\\qquad I_d=\\tfrac12(S_d+S_d^\\dagger).\n$$\n\n证明对每个整数 $d\\ge 2$ 及任意有限维投影测量策略，都有\n\n$$\n\\operatorname{tr}(\\rho I_d)=\\operatorname{Re}\\operatorname{tr}(\\rho S_d)\n\\le \\frac{2}{\\sin(\\pi/(2d))}.\n$$\n\n证明指定的时钟与移位策略满足测量条件和密度矩阵条件，并在每个 $d$ 达到等号。该策略使用式 (15) 给出的 Bob 观测算符和最大纠缠态。",
+          "title": "Perito 等人的 d 输出 Bell 泛函 Tsirelson 界猜想",
+          "value": "该猜想确定了每种输出数下 $I_d$ 的最大量子值，并给出用两个 $d$ 维系统达到该值的显式策略。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio Perito",
+          "Raffaele D’Avino",
+          "Michał Jung",
+          "Piotr Mironowicz",
+          "Antonio Acín",
+          "Remigiusz Augusiak"
+        ],
+        "locator": "§ III.B, Conjecture 1, printed and PDF p. 4. The Bell functional and the proposed strategy are specified in Eqs. (11), (13), and (15)–(17). The coefficients are in Appendix C, Eq. (C2), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Perito, D’Avino, Jung, Mironowicz, Acín, and Augusiak proposed the bound in Conjecture 1. Their paper gives the attaining strategy and proves the validity of Bob’s operators in Appendix C. The cited TrureTuring declaration proves the upper bound for all finite-dimensional projective strategies and formalizes validity and attainment.",
+        "revision": "3f0afef628180aa01afc0568ef59b12c191d3d88",
+        "sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2"
+      },
+      "state": "preparing",
+      "target_digest": "a4a9870b39d138e2adb09972e4876a527c177a727613a6574cb5b2cb1f812a50"
+    }
+  }
 }
