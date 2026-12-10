@@ -24,6 +24,30 @@
           "value": "该猜想确定了每种输出数下 $I_d$ 的最大量子值，并给出用两个 $d$ 维系统达到该值的显式策略。"
         }
       },
+      "review": {
+        "boundary_cases": "The least outcome count is d = 2. All relevant sine denominators are positive for admissible d and k. The trace-one condition excludes a zero-dimensional state space.",
+        "correspondence": {
+          "conclusion": "The real trace expectation is at most two divided by sin(π/(2d)). The specific cyclic Alice and Bob operators and entangled density matrix satisfy the admissibility conditions and give equality.",
+          "correspondence": "The site target uses natural and finite indices for settings, complex matrix Kronecker products and the real trace for the Hermitian Bell expectation. Its last four conjuncts give Alice validity, Bob validity, state validity and exact equality.",
+          "definitions": "Eq. (11) is the Hermitian part of the sum with phase ω^(xy). Eq. (13) gives the clock and positive cyclic shift. Appendix C, Eq. (C2), fixes the complete coefficient of each term in Bob’s sum.",
+          "hypotheses": "Outcome count d is at least two. Local dimensions are arbitrary and finite. Each local observable is unitary with d-th power one, and the joint state is positive semidefinite of trace one.",
+          "reviewer": "site-review-VGdLhbkzNWazG5U180HS7SFYtvxxZ70n5PtJpdPpHLw",
+          "scope": "The target covers Conjecture 1 for the functional I_d on finite bipartite systems. The original authors derived attainment and Bob’s validity. The pinned TrureTuring result supplies the sharp upper bound together with the formalized strategy.",
+          "source_statement": "Conjecture 1 in arXiv:2606.21362v3, § III.B, p. 4, states the exact quantum bound of Eq. (17) and names Alice’s operators, the normalized state and the operators of Eq. (15)."
+        },
+        "dependencies": "The target imports Mathlib for the complex matrix, order, trace and Kronecker product definitions. The proof candidate imports the fixed TrureTuring theorem separately.",
+        "domains": "Matrix indices Fin n and Fin m describe arbitrary finite local dimensions. The corresponding density carrier uses their product. Both explicit cyclic bases are indexed by ZMod d.",
+        "evidence": {
+          "audit_sha256": "eb37bce7ddf10c658e40600cd90ce4c54d2cfe35c25c18c2b1430730a1b5dac7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a18569ff31c17962c3e7649dd19cb57f4244aaf4d7f1e31e241fa86496c397f2"
+        },
+        "nonvacuity": "Identity observable families and pure basis states supply legal data on positive finite dimensions. The specified cyclic strategy supplies a legal attaining example for each admissible outcome count.",
+        "preparer": "site-publication-3f0afef628180aa01afc0568ef59b12c191d3d88",
+        "reviewer": "site-review-VGdLhbkzNWazG5U180HS7SFYtvxxZ70n5PtJpdPpHLw",
+        "source_sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2",
+        "target_digest": "a4a9870b39d138e2adb09972e4876a527c177a727613a6574cb5b2cb1f812a50"
+      },
       "source": {
         "authors": [
           "Ignacio Perito",
@@ -39,7 +63,7 @@
         "revision": "3f0afef628180aa01afc0568ef59b12c191d3d88",
         "sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4a9870b39d138e2adb09972e4876a527c177a727613a6574cb5b2cb1f812a50"
     }
   }

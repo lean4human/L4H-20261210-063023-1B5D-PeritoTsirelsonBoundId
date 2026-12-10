@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first case d = 2 gives two settings for each side and ω = −1. Residue class indices in the cyclic strategy are well defined.",
+      "clause": "outcomes-and-settings",
+      "conclusion": "The same root and the same two setting ranges are used for the universal bound and for the explicit saturating strategy.",
+      "definitions": "The exponential in Target uses the positive phase 2πi/d. Natural-valued Fin indices begin at zero, as do the sums in Eq. (11).",
+      "dependencies": "The indexing uses Mathlib Fin, ZMod and complex exponential. The fixed TrureTuring module uses windowRoot for the same phase.",
+      "hypotheses": "The hypothesis 2 ≤ d supplies NeZero d for modular arithmetic. The outcome count is independent of the two local dimensions.",
+      "nonvacuity": "The outer quantifier includes d = 2 and all higher natural counts. Its conclusion supplies a strategy in local dimensions d.",
+      "quantifiers": "The outer natural number d is arbitrary from 2 upward. Fin 2 and Fin d give every setting on Alice’s and Bob’s sides.",
+      "scope_and_credit": "Perito and coauthors supply the phase and setting conventions. Eq. (11) uses Bob’s settings 0 through d − 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions may differ and may equal one. A zero local dimension has no joint density matrix of trace one.",
+      "clause": "finite-projective-observables",
+      "conclusion": "The quantified Bell inequality accepts any strategy satisfying both measurement hypotheses on the corresponding tensor factors.",
+      "definitions": "For finite matrices, unitarity and the d-th power identity give spectral projectors indexed by the d roots of unity, allowing zero projectors.",
+      "dependencies": "Matrix.unitaryGroup and matrix powers implement the projective Fourier encoding. The proof can use unitarity while the target retains the power conditions.",
+      "hypotheses": "Alice and Bob each require unitarity and the d-th power identity at every setting. The prose pairs each power identity with its own party.",
+      "nonvacuity": "Identity matrices in positive dimensions satisfy the observable conditions for both parties for every d in the target.",
+      "quantifiers": "The inner quantifier ranges over both finite dimensions n and m, the two operator families, and all settings in each family.",
+      "scope_and_credit": "Section II gives the projective Fourier representation. The Lean target states the bound over arbitrary finite local dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient positive semidefinite states are included. Trace one rules out states on a zero-dimensional joint space.",
+      "clause": "density-hypothesis",
+      "conclusion": "Taking the real trace against the matrix component gives the Bell expectation. Linear dependence on the state allows mixed states by convexity.",
+      "definitions": "The subtype uses the positive cone on the complex CStarMatrix algebra and the trace-one condition on the joint matrix.",
+      "dependencies": "The target uses Mathlib MatrixOrder and CStarMatrix. The fixed theorem uses the canonical density subtype from FiniteStateChannel.",
+      "hypotheses": "Positive semidefiniteness gives a Hermitian state. Trace one supplies the state normalization needed for the expectation bound.",
+      "nonvacuity": "A normalized basis vector in any nonzero joint dimension gives a rank-one density matrix. The prescribed entangled state is another instance.",
+      "quantifiers": "The state ranges over every density matrix for the ordered pair of finite local dimensions and is quantified with the operator families.",
+      "scope_and_credit": "The paper presents expectations in ket notation. The trace formulation on finite density matrices retains those values and their convex combinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 or y = 0 the phase is one. At d = 2 the normalization gives the two-setting CHSH operator of the paper.",
+      "clause": "bell-functional",
+      "conclusion": "PeritoTsirelsonTarget.bellValue takes the complex real part after multiplying the state by the un-Hermitianized sum and taking its trace.",
+      "definitions": "The kernel ω raised to xy multiplies A_x tensor B_y. The operator I_d is the Hermitian part of the complex sum S_d.",
+      "dependencies": "Mathlib Kronecker product gives the action on the pair basis. The upstream real-trace convention also appears in its lines 745–757 and 805–809.",
+      "hypotheses": "The conversion to the real trace uses Hermiticity of the density matrix and cyclicity of the trace in finite dimensions.",
+      "nonvacuity": "The Bell expression applies to arbitrary legal local families as well as to the concrete attaining family in the same proposition.",
+      "quantifiers": "The Bell sum runs over every x in Fin 2 and every y in Fin d, evaluated on the same shared state ρ.",
+      "scope_and_credit": "The paper’s Eq. (11) defines I_d on its first d Bob settings. Eq. (10) defines the extended functional with one extra setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument π/(2d) lies in (0, π/4] and its sine is positive. At d = 2 the bound is 2√2, and at d = 3 it is four.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The Lean conclusion uses a real non-strict upper inequality. The explicit strategy gives equality in a separate conjunct.",
+      "definitions": "The left side is the real expectation of the Bell operator and the right side is two divided by sin of π divided by 2d.",
+      "dependencies": "The frozen target states the exact inequality. The fixed TrureTuring result provides the upper-bound conjunct through bell_value_le.",
+      "hypotheses": "The two universally quantified observable conditions are separate premises. The positive trace-one state requirement sits in its type.",
+      "nonvacuity": "The hypothesis space contains the identity families on positive dimensions. The strategy in the final conjunct witnesses sharpness for every admissible d.",
+      "quantifiers": "For each natural d with 2 ≤ d, all finite n and m, both local observable families, and every joint density state enter the bound.",
+      "scope_and_credit": "Perito and coauthors proposed the sharp general bound. Appendix A provides a generally loose analytic bound and finite NPA evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift sends the final basis vector to the first one. The clock uses phase one at the zero basis index.",
+      "clause": "alice-cyclic-validity",
+      "conclusion": "The second conjunct asserts the measurement conditions for each of the clock and shift matrices individually.",
+      "definitions": "The diagonal entry of Z is ω raised to the index value. The circulant entry at row k+1 and column k gives the positive cyclic shift.",
+      "dependencies": "Matrix.diagonal and Matrix.circulant encode Eq. (13). Clock and shift validity appear in the upstream clock_shift_observables declaration.",
+      "hypotheses": "The residue basis ZMod d has d elements. NeZero d is available from the outer lower bound on the outcome count.",
+      "nonvacuity": "These two concrete matrices live on the same d-dimensional space as Alice’s factor of the constructed entangled state.",
+      "quantifiers": "For every d ≥ 2, Alice’s explicit family has exactly two settings, corresponding to entries zero and one of the Lean vector.",
+      "scope_and_credit": "The original paper chooses A_0 = Z and A_1 = X. The Lean claim formalizes both specified operators and their validity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sine argument π(k+1/2)/d lies strictly between zero and π. This holds at both k = 0 and k = d − 1.",
+      "clause": "bob-cyclic-validity",
+      "conclusion": "The third conjunct imposes unitarity and d-th power equal to the identity on the particular operator constructed for every y.",
+      "definitions": "The matrix product has X before Z. The coefficient contains both phase factors, the alternating sign, and the full real sine denominator.",
+      "dependencies": "The construction uses finite sums, powers and scalar actions on Mathlib matrices. Upstream peritoLambda, peritoB and peritoB_spec match these definitions and obligations.",
+      "hypotheses": "The triangular exponent is an exact natural number since k(k+1) is even. The other exponent uses integer powers to preserve the negative sign.",
+      "nonvacuity": "The formula gives a concrete matrix in each setting for every d ≥ 2. The validity assertion places those matrices in the universal hypothesis class.",
+      "quantifiers": "Every y and every summation index k run through Fin d independently. The validity conjunction is universal in Bob’s setting.",
+      "scope_and_credit": "Appendix C supplies the exact coefficient and both odd and even dimension validity. TrureTuring formalizes the same observables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the vector has coefficients 1/√2 on the two equal-index pairs. The construction retains the same normalization for all larger d.",
+      "clause": "entangled-density-validity",
+      "conclusion": "The fourth conjunct requires the explicit rank-one matrix to be positive semidefinite and to have trace one.",
+      "definitions": "The amplitude is the inverse square root of the cardinality on diagonal pairs and zero off the diagonal. The matrix is the outer product with the conjugate.",
+      "dependencies": "Mathlib cardinality, square root and Matrix.vecMulVec encode the pure density state. The fixed result uses maxEntangled and max_entangled_density.",
+      "hypotheses": "There are d diagonal pairs and d is positive. The normalizing divisor is therefore well defined and the vector has squared norm one.",
+      "nonvacuity": "Every admissible d supplies an explicit nonzero state vector. The density conjunct establishes applicability to the universal bound.",
+      "quantifiers": "For every d in the outer quantifier, both state factors use the same cyclic d-element basis.",
+      "scope_and_credit": "The normalized maximizing vector is specified by the paper. Its rank-one density carrier expresses the same physical state in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes d = 2 and d = 3. The sine denominator is positive throughout the stated range.",
+      "clause": "exact-attainment",
+      "conclusion": "The last conjunct gives exact equality with the very same 2/sin(π/(2d)) as the upper inequality, so the bound is attained.",
+      "definitions": "The Bell value uses the same S_d phase convention and real trace as the universal claim. The state basis is ZMod d on each side.",
+      "dependencies": "The upstream result’s proof introduces attained_value for those definitions and combines it with the validity and bound conjuncts.",
+      "hypotheses": "The preceding three conjuncts certify both local measurement families and the density matrix at which the equality is evaluated.",
+      "nonvacuity": "The target specifies concrete data for the equality and verifies their membership among the allowed strategies, witnessing an attained maximum.",
+      "quantifiers": "For each d ≥ 2 the specified clock, shift, Bob family and pure state are used together in the same equality.",
+      "scope_and_credit": "Equations (14)–(17) derive the value of the prescribed strategy in the paper. The cited Lean result formalizes it alongside the sharp upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a18569ff31c17962c3e7649dd19cb57f4244aaf4d7f1e31e241fa86496c397f2",
+  "repository": "lean4human/L4H-20261210-063023-1B5D-PeritoTsirelsonBoundId",
+  "reviewer_operation": "site-review-VGdLhbkzNWazG5U180HS7SFYtvxxZ70n5PtJpdPpHLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the setting and outcome ranges, projective measurement encoding, normalized state assumption, Hermitian Bell operator and sharp inequality. It specifies all the cyclic strategy data, including the full Appendix C coefficient. The frozen Lean proposition quantifies the bound over finite local dimensions and contains the three validity conjuncts and the value equality for that exact strategy. These obligations cover Conjecture 1 in § III.B and its referenced definitions. The paper attributes the candidate value and attainment to its authors. The cited TrureTuring declaration supplies the proof of the general upper bound and formalizes the same attainment.",
+  "source_digest": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2",
+  "target_id": "proposition"
+}
