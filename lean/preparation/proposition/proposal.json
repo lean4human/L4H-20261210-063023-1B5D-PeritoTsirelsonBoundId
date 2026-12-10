@@ -1,0 +1,128 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and $\\omega=\\exp(2\\pi i/d)$. Alice has settings $x\\in\\{0,1\\}$ and Bob has settings $y\\in\\{0,\\ldots,d-1\\}$.",
+      "id": "outcomes-and-settings",
+      "lean_fragment": "noncomputable def PeritoTsirelsonTarget.root (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their local spaces $\\mathbb C^n$ and $\\mathbb C^m$ have arbitrary finite dimensions. Each local observable is unitary and satisfies $A_x^d=I$ or $B_y^d=I$, respectively.",
+      "id": "finite-projective-observables",
+      "lean_fragment": "def PeritoTsirelsonTarget.IsDObservable (d : ℕ) {a : Type*} [Fintype a] [DecidableEq a]\n    (A : Matrix a a ℂ) : Prop :=\n  A ∈ Matrix.unitaryGroup a ℂ ∧ A ^ d = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The shared state $\\rho$ is positive semidefinite with trace one on $\\mathbb C^n\\otimes\\mathbb C^m$.",
+      "id": "density-hypothesis",
+      "lean_fragment": "def PeritoTsirelsonTarget.DensityState (a : Type*) [Fintype a] [DecidableEq a] :=\n  {ρ : CStarMatrix a a ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the Bell operator in Eq. (11), write\n\n$$\nS_d=\\sum_{x=0}^1\\sum_{y=0}^{d-1}\\omega^{xy} A_x\\otimes B_y,\\qquad I_d=\\tfrac12(S_d+S_d^\\dagger).\n$$",
+      "id": "bell-functional",
+      "lean_fragment": "noncomputable def PeritoTsirelsonTarget.bellOperator (d : ℕ) {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (A : Fin 2 → Matrix a a ℂ) (B : Fin d → Matrix b b ℂ) :\n    Matrix (a × b) (a × b) ℂ :=\n  ∑ x, ∑ y, PeritoTsirelsonTarget.root d ^ (x.val * y.val) • (A x ⊗ₖ B y)\n\nnoncomputable def PeritoTsirelsonTarget.bellValue (d : ℕ) {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (A : Fin 2 → Matrix a a ℂ) (B : Fin d → Matrix b b ℂ)\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  (Matrix.trace (ρ * PeritoTsirelsonTarget.bellOperator d A B)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $d\\ge 2$ and every finite-dimensional projective strategy,\n\n$$\n\\operatorname{tr}(\\rho I_d)=\\operatorname{Re}\\operatorname{tr}(\\rho S_d)\n\\le \\frac{2}{\\sin(\\pi/(2d))}.\n$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (d : ℕ) (hd : 2 ≤ d),\n  letI : NeZero d := ⟨Nat.ne_zero_of_lt hd⟩\n  (∀ (n m : ℕ) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin d → Matrix (Fin m) (Fin m) ℂ) (ρ : DensityState (Fin n × Fin m)),\n    (∀ x, IsDObservable d (A x)) → (∀ y, IsDObservable d (B y)) →\n      bellValue d A B ρ.1 ≤ 2 / Real.sin (Real.pi / (2 * (d : ℝ)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the specified strategy on $\\mathbb C^d\\otimes\\mathbb C^d$, write $Z|k\\rangle=\\omega^k|k\\rangle$ and $X|k\\rangle=|k+1\\bmod d\\rangle$. Set $A_0=Z$, $A_1=X$",
+      "id": "alice-cyclic-validity",
+      "lean_fragment": "noncomputable def PeritoTsirelsonTarget.clock (d : ℕ) : Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.diagonal (fun i => PeritoTsirelsonTarget.root d ^ i.val)\n\ndef PeritoTsirelsonTarget.shift (d : ℕ) [NeZero d] : Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bob's observables are\n\n$$\nB_y=\\sum_{k=0}^{d-1}\\lambda_{y,k}X^{k+1}Z^k,\\qquad\n\\lambda_{y,k}=\n\\frac{(-1)^k\\omega^{k(k+1)/2}\\omega^{-y(1+k)}}{d\\sin\\!\\bigl(\\frac{\\pi}{d}(k+\\frac12)\\bigr)}.\n$$",
+      "id": "bob-cyclic-validity",
+      "lean_fragment": "noncomputable def PeritoTsirelsonTarget.coefficient (d : ℕ) (y k : Fin d) : ℂ :=\n  let ω := PeritoTsirelsonTarget.root d\n  ((-1 : ℂ) ^ k.val * ω ^ (k.val * (k.val + 1) / 2) * ω ^ (-(y.val * (1 + k.val) : ℤ))) /\n    ((d : ℂ) * (Real.sin (Real.pi / (d : ℝ) * ((k.val : ℝ) + 1 / 2)) : ℂ))\n\nnoncomputable def PeritoTsirelsonTarget.bob (d : ℕ) [NeZero d] (y : Fin d) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  ∑ k : Fin d, PeritoTsirelsonTarget.coefficient d y k •\n    (PeritoTsirelsonTarget.shift d ^ (k.val + 1) * PeritoTsirelsonTarget.clock d ^ k.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho=|\\psi_d\\rangle\\langle\\psi_d|$ for $|\\psi_d\\rangle=d^{-1/2}\\sum_{k=0}^{d-1}|k,k\\rangle$.",
+      "id": "entangled-density-validity",
+      "lean_fragment": "noncomputable def PeritoTsirelsonTarget.entangledVector (ι : Type*) [Fintype ι] [DecidableEq ι]\n    (i : ι × ι) : ℂ :=\n  if i.1 = i.2 then ((Real.sqrt (Fintype.card ι : ℝ))⁻¹ : ℝ) else 0\n\nnoncomputable def PeritoTsirelsonTarget.entangled (ι : Type*) [Fintype ι] [DecidableEq ι] :\n    Matrix (ι × ι) (ι × ι) ℂ :=\n  Matrix.vecMulVec (PeritoTsirelsonTarget.entangledVector ι)\n    (star (PeritoTsirelsonTarget.entangledVector ι))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the specified clock and shift strategy, with Bob's operators from Eq. (15) and the maximally entangled state, satisfies the measurement and density state conditions and attains equality for every $d$.",
+      "id": "exact-attainment",
+      "lean_fragment": "  (∀ x, IsDObservable d ((![clock d, shift d]) x)) ∧\n  (∀ y, IsDObservable d (bob d y)) ∧\n  (0 ≤ CStarMatrix.ofMatrix (entangled (ZMod d)) ∧ Matrix.trace (entangled (ZMod d)) = 1) ∧\n  bellValue d ![clock d, shift d] (bob d) (entangled (ZMod d)) =\n    2 / Real.sin (Real.pi / (2 * (d : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f0afef628180aa01afc0568ef59b12c191d3d88",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the upper bound in every finite bipartite dimension and records validity and exact attainment for the paper’s explicit clock, shift, Bob observables and normalized entangled state.",
+      "credit": "Ignacio Perito, Raffaele D’Avino, Michał Jung, Piotr Mironowicz, Antonio Acín, and Remigiusz Augusiak posed Conjecture 1 and established the attaining strategy. The fixed TrureTuring declaration proves the general finite-dimensional upper bound and formalizes validity and attainment.",
+      "motivation": "The sharp quantum value of the two-by-d setting Bell functional determines the largest violation obtainable using d-outcome projective measurements. The paper uses this value in its construction for optimal global randomness certification.",
+      "statement": "For the Bell operator in Eq. (11), write\n\n$$\nS_d=\\sum_{x=0}^1\\sum_{y=0}^{d-1}\\omega^{xy} A_x\\otimes B_y,\\qquad I_d=\\tfrac12(S_d+S_d^\\dagger).\n$$\n\nProve that for every integer $d\\ge 2$ and every finite-dimensional projective strategy,\n\n$$\n\\operatorname{tr}(\\rho I_d)=\\operatorname{Re}\\operatorname{tr}(\\rho S_d)\n\\le \\frac{2}{\\sin(\\pi/(2d))}.\n$$\n\nShow that the specified clock and shift strategy, with Bob's operators from Eq. (15) and the maximally entangled state, satisfies the measurement and density state conditions and attains equality for every $d$.",
+      "title": "Perito et al.’s Tsirelson bound conjecture for the d-outcome Bell functional"
+    },
+    "zh": {
+      "contribution": "形式命题对任意有限局部维数给出统一上界，并证明论文指定的时钟与移位观测、Bob 观测算符及归一化最大纠缠态合法且达到该界。",
+      "credit": "Ignacio Perito、Raffaele D’Avino、Michał Jung、Piotr Mironowicz、Antonio Acín 和 Remigiusz Augusiak 提出猜想 1，并给出取等策略及其合法性论证。固定的 TrureTuring 声明证明一般有限维上界，并将策略合法性和取等形式化。",
+      "motivation": "这一尖锐量子界确定 Alice 有两种设置、Bob 有 d 种设置时，d 输出投影测量对该 Bell 泛函所能取得的最大违反值。论文把该值用于构造全局随机性认证方案。",
+      "statement": "把式 (11) 的 Bell 算符写成\n\n$$\nS_d=\\sum_{x=0}^1\\sum_{y=0}^{d-1}\\omega^{xy} A_x\\otimes B_y,\\qquad I_d=\\tfrac12(S_d+S_d^\\dagger).\n$$\n\n证明对每个整数 $d\\ge 2$ 及任意有限维投影测量策略，都有\n\n$$\n\\operatorname{tr}(\\rho I_d)=\\operatorname{Re}\\operatorname{tr}(\\rho S_d)\n\\le \\frac{2}{\\sin(\\pi/(2d))}.\n$$\n\n证明指定的时钟与移位策略满足测量条件和密度矩阵条件，并在每个 $d$ 达到等号。该策略使用式 (15) 给出的 Bob 观测算符和最大纠缠态。",
+      "title": "Perito 等人的 d 输出 Bell 泛函 Tsirelson 界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063023-1B5D-PeritoTsirelsonBoundId",
+  "review_scope": {
+    "boundary_cases": "The least outcome count is d = 2. All relevant sine denominators are positive for admissible d and k. The trace-one condition excludes a zero-dimensional state space.",
+    "correspondence": {
+      "conclusion": "The real trace expectation is at most two divided by sin(π/(2d)). The specific cyclic Alice and Bob operators and entangled density matrix satisfy the admissibility conditions and give equality.",
+      "correspondence": "The site target uses natural and finite indices for settings, complex matrix Kronecker products and the real trace for the Hermitian Bell expectation. Its last four conjuncts give Alice validity, Bob validity, state validity and exact equality.",
+      "definitions": "Eq. (11) is the Hermitian part of the sum with phase ω^(xy). Eq. (13) gives the clock and positive cyclic shift. Appendix C, Eq. (C2), fixes the complete coefficient of each term in Bob’s sum.",
+      "hypotheses": "Outcome count d is at least two. Local dimensions are arbitrary and finite. Each local observable is unitary with d-th power one, and the joint state is positive semidefinite of trace one.",
+      "reviewer": "site-review-VGdLhbkzNWazG5U180HS7SFYtvxxZ70n5PtJpdPpHLw",
+      "scope": "The target covers Conjecture 1 for the functional I_d on finite bipartite systems. The original authors derived attainment and Bob’s validity. The pinned TrureTuring result supplies the sharp upper bound together with the formalized strategy.",
+      "source_statement": "Conjecture 1 in arXiv:2606.21362v3, § III.B, p. 4, states the exact quantum bound of Eq. (17) and names Alice’s operators, the normalized state and the operators of Eq. (15)."
+    },
+    "dependencies": "The target imports Mathlib for the complex matrix, order, trace and Kronecker product definitions. The proof candidate imports the fixed TrureTuring theorem separately.",
+    "domains": "Matrix indices Fin n and Fin m describe arbitrary finite local dimensions. The corresponding density carrier uses their product. Both explicit cyclic bases are indexed by ZMod d.",
+    "nonvacuity": "Identity observable families and pure basis states supply legal data on positive finite dimensions. The specified cyclic strategy supplies a legal attaining example for each admissible outcome count.",
+    "preparer": "site-publication-3f0afef628180aa01afc0568ef59b12c191d3d88",
+    "reviewer": "site-review-VGdLhbkzNWazG5U180HS7SFYtvxxZ70n5PtJpdPpHLw",
+    "source_sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2",
+    "target_digest": "a4a9870b39d138e2adb09972e4876a527c177a727613a6574cb5b2cb1f812a50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio Perito",
+      "Raffaele D’Avino",
+      "Michał Jung",
+      "Piotr Mironowicz",
+      "Antonio Acín",
+      "Remigiusz Augusiak"
+    ],
+    "locator": "§ III.B, Conjecture 1, printed and PDF p. 4. The Bell functional and the proposed strategy are specified in Eqs. (11), (13), and (15)–(17). The coefficients are in Appendix C, Eq. (C2), p. 12.",
+    "path": "README.md",
+    "prior_credit": "Perito, D’Avino, Jung, Mironowicz, Acín, and Augusiak proposed the bound in Conjecture 1. Their paper gives the attaining strategy and proves the validity of Bob’s operators in Appendix C. The cited TrureTuring declaration proves the upper bound for all finite-dimensional projective strategies and formalizes validity and attainment.",
+    "revision": "3f0afef628180aa01afc0568ef59b12c191d3d88",
+    "sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2"
+  },
+  "source_digest": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2",
+  "sources": {
+    "README.md": {
+      "sha256": "ecc7e28c53d451b03e236b1a8e925383bb4e271ff53ce20e4c419c16f2894bf2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker ComplexOrder MatrixOrder\n\nnoncomputable def PeritoTsirelsonTarget.root (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)\n\nnoncomputable def PeritoTsirelsonTarget.clock (d : ℕ) : Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.diagonal (fun i => PeritoTsirelsonTarget.root d ^ i.val)\n\ndef PeritoTsirelsonTarget.shift (d : ℕ) [NeZero d] : Matrix (ZMod d) (ZMod d) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)\n\ndef PeritoTsirelsonTarget.IsDObservable (d : ℕ) {a : Type*} [Fintype a] [DecidableEq a]\n    (A : Matrix a a ℂ) : Prop :=\n  A ∈ Matrix.unitaryGroup a ℂ ∧ A ^ d = 1\n\ndef PeritoTsirelsonTarget.DensityState (a : Type*) [Fintype a] [DecidableEq a] :=\n  {ρ : CStarMatrix a a ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\nnoncomputable def PeritoTsirelsonTarget.bellOperator (d : ℕ) {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (A : Fin 2 → Matrix a a ℂ) (B : Fin d → Matrix b b ℂ) :\n    Matrix (a × b) (a × b) ℂ :=\n  ∑ x, ∑ y, PeritoTsirelsonTarget.root d ^ (x.val * y.val) • (A x ⊗ₖ B y)\n\nnoncomputable def PeritoTsirelsonTarget.bellValue (d : ℕ) {a b : Type*}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (A : Fin 2 → Matrix a a ℂ) (B : Fin d → Matrix b b ℂ)\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  (Matrix.trace (ρ * PeritoTsirelsonTarget.bellOperator d A B)).re\n\nnoncomputable def PeritoTsirelsonTarget.coefficient (d : ℕ) (y k : Fin d) : ℂ :=\n  let ω := PeritoTsirelsonTarget.root d\n  ((-1 : ℂ) ^ k.val * ω ^ (k.val * (k.val + 1) / 2) * ω ^ (-(y.val * (1 + k.val) : ℤ))) /\n    ((d : ℂ) * (Real.sin (Real.pi / (d : ℝ) * ((k.val : ℝ) + 1 / 2)) : ℂ))\n\nnoncomputable def PeritoTsirelsonTarget.bob (d : ℕ) [NeZero d] (y : Fin d) :\n    Matrix (ZMod d) (ZMod d) ℂ :=\n  ∑ k : Fin d, PeritoTsirelsonTarget.coefficient d y k •\n    (PeritoTsirelsonTarget.shift d ^ (k.val + 1) * PeritoTsirelsonTarget.clock d ^ k.val)\n\nnoncomputable def PeritoTsirelsonTarget.entangledVector (ι : Type*) [Fintype ι] [DecidableEq ι]\n    (i : ι × ι) : ℂ :=\n  if i.1 = i.2 then ((Real.sqrt (Fintype.card ι : ℝ))⁻¹ : ℝ) else 0\n\nnoncomputable def PeritoTsirelsonTarget.entangled (ι : Type*) [Fintype ι] [DecidableEq ι] :\n    Matrix (ι × ι) (ι × ι) ℂ :=\n  Matrix.vecMulVec (PeritoTsirelsonTarget.entangledVector ι)\n    (star (PeritoTsirelsonTarget.entangledVector ι))\n\nopen PeritoTsirelsonTarget\n\ndef wishpool_target_prop : Prop := ∀ (d : ℕ) (hd : 2 ≤ d),\n  letI : NeZero d := ⟨Nat.ne_zero_of_lt hd⟩\n  (∀ (n m : ℕ) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin d → Matrix (Fin m) (Fin m) ℂ) (ρ : DensityState (Fin n × Fin m)),\n    (∀ x, IsDObservable d (A x)) → (∀ y, IsDObservable d (B y)) →\n      bellValue d A B ρ.1 ≤ 2 / Real.sin (Real.pi / (2 * (d : ℝ)))) ∧\n  (∀ x, IsDObservable d ((![clock d, shift d]) x)) ∧\n  (∀ y, IsDObservable d (bob d y)) ∧\n  (0 ≤ CStarMatrix.ofMatrix (entangled (ZMod d)) ∧ Matrix.trace (entangled (ZMod d)) = 1) ∧\n  bellValue d ![clock d, shift d] (bob d) (entangled (ZMod d)) =\n    2 / Real.sin (Real.pi / (2 * (d : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "a4a9870b39d138e2adb09972e4876a527c177a727613a6574cb5b2cb1f812a50"
+  },
+  "target_id": "proposition"
+}
